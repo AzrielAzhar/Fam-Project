@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fam | Family Tree</title>
+  <link rel="stylesheet" href="family.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="retro-computer">
+    <section class="monitor-shell">
+      <div class="monitor-topbar">
+        <span class="monitor-light"></span>
+        <p>FAMILY TREE WORKSTATION</p>
+      </div>
+
+      <div class="monitor-screen">
+        <div class="screen-glow"></div>
+        <div class="window-bar">
+          <span>ROOT://ABAH-MAMIH-FAMZ</span>
+          <span class="window-actions">[] _ X</span>
+        </div>
+
+        <header class="screen-header">
+          <div>
+            <p class="eyebrow">Retro desktop view</p>
+            <h1>Family Tree</h1>
+          </div>
+
+          <div class="toolbar">
+            <button id="zoom-out" class="tool-btn" type="button">-</button>
+            <button id="zoom-reset" class="tool-btn" type="button">100%</button>
+            <button id="zoom-in" class="tool-btn" type="button">+</button>
+          </div>
+        </header>
+
+        <p class="screen-note">
+          Scroll / geser untuk melihat seluruh anggota keluarga.
+        </p>
+
+        <div class="tree-viewport" id="tree-viewport" aria-label="Family tree viewport">
+          <svg id="family-tree" class="tree-canvas" role="img" aria-label="Family tree"></svg>
+        </div>
+
+        <footer class="status-bar">
+          <span id="zoom-label">ZOOM 100%</span>
+          <span>READY</span>
+        </footer>
+      </div>
+    </section>
+
+    <section class="computer-base">
+      <div class="floppy-slot"></div>
+      <div class="base-buttons">
+        <span class="base-btn red"></span>
+        <span class="base-btn yellow"></span>
+        <span class="base-btn green"></span>
+      </div>
+    </section>
+
+    <section class="bottom-buttons">
+      <a href="menu.html" class="pill-btn">BACK</a>
+    </section>
+  </main>
+
+  <script src="family.js"></script>
+</body>
+</html>

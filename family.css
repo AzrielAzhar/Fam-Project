@@ -1,0 +1,348 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #161616;
+  --computer: #d3c6a6;
+  --computer-shadow: #a3926c;
+  --screen-frame: #5d5d53;
+  --screen-dark: #051b14;
+  --screen-mid: #0b2f24;
+  --screen-line: rgba(182, 255, 213, 0.08);
+  --accent: #73ff9f;
+  --accent-soft: rgba(115, 255, 159, 0.2);
+  --node-bg: rgba(7, 28, 22, 0.92);
+  --node-stroke: #4df58d;
+  --text-main: #c9ffd9;
+  --text-dim: #79d79d;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 32%),
+    linear-gradient(180deg, #101010 0%, #1b1b1b 100%);
+  font-family: 'Press Start 2P', cursive;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  color: var(--text-main);
+}
+
+.retro-computer {
+  width: min(1180px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.monitor-shell {
+  width: 100%;
+  background: linear-gradient(180deg, #e6dbc1 0%, var(--computer) 72%, #bca97f 100%);
+  border: 6px solid #8d7e5c;
+  border-radius: 28px;
+  padding: 18px 18px 22px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.monitor-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5a503f;
+  font-size: 0.48rem;
+  margin-bottom: 14px;
+}
+
+.monitor-light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff6a5c;
+  box-shadow: 0 0 10px rgba(255, 106, 92, 0.8);
+}
+
+.monitor-screen {
+  position: relative;
+  background: radial-gradient(circle at center, #0d3427 0%, #072119 55%, #02120d 100%);
+  border: 12px solid var(--screen-frame);
+  border-radius: 22px;
+  padding: 18px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.08),
+    inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.monitor-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    var(--screen-line) 4px,
+    transparent 5px
+  );
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.screen-glow {
+  position: absolute;
+  inset: 12px;
+  background: radial-gradient(circle at center, rgba(124, 255, 170, 0.1), transparent 60%);
+  pointer-events: none;
+}
+
+.window-bar,
+.screen-header,
+.screen-note,
+.status-bar {
+  position: relative;
+  z-index: 1;
+}
+
+.window-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border: 2px solid var(--accent);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--text-dim);
+  font-size: 0.42rem;
+}
+
+.window-actions {
+  opacity: 0.85;
+}
+
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  color: var(--text-dim);
+  font-size: 0.42rem;
+  margin-bottom: 10px;
+}
+
+.screen-header h1 {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(115, 255, 159, 0.28);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tool-btn {
+  min-width: 58px;
+  border: 2px solid var(--accent);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text-main);
+  padding: 10px 8px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px rgba(115, 255, 159, 0.08);
+}
+
+.screen-note {
+  font-size: 0.45rem;
+  line-height: 1.8;
+  margin-bottom: 14px;
+  color: var(--text-dim);
+}
+
+.tree-viewport {
+  position: relative;
+  z-index: 1;
+  height: 560px;
+  overflow: auto;
+  border: 3px solid rgba(115, 255, 159, 0.3);
+  background: linear-gradient(180deg, rgba(7, 21, 16, 0.9) 0%, rgba(5, 16, 12, 0.95) 100%);
+  padding: 20px;
+  cursor: grab;
+}
+
+.tree-viewport:active {
+  cursor: grabbing;
+}
+
+.tree-canvas {
+  display: block;
+  transform-origin: top left;
+}
+
+.status-bar {
+  margin-top: 14px;
+  border-top: 2px solid rgba(115, 255, 159, 0.25);
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.42rem;
+  color: var(--text-dim);
+}
+
+.computer-base {
+  width: min(640px, 82%);
+  background: linear-gradient(180deg, #ceb98b 0%, #b39b6f 100%);
+  border: 6px solid #887651;
+  border-radius: 18px 18px 28px 28px;
+  padding: 16px 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.floppy-slot {
+  width: 210px;
+  height: 16px;
+  border-radius: 999px;
+  background: #736548;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.base-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.base-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.18);
+}
+
+.base-btn.red { background: #ec6658; }
+.base-btn.yellow { background: #f0c04c; }
+.base-btn.green { background: #62d36c; }
+
+.bottom-buttons {
+  display: flex;
+  justify-content: center;
+}
+
+.pill-btn {
+  border: none;
+  background: #736548;
+  color: #fff5de;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  text-decoration: none;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+.tree-viewport::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+.tree-viewport::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tree-viewport::-webkit-scrollbar-thumb {
+  background: rgba(115, 255, 159, 0.3);
+  border: 3px solid rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 900px) {
+  .screen-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .tree-viewport {
+    height: 600px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px;
+  }
+
+  .monitor-shell {
+    padding: 14px 14px 18px;
+  }
+
+  .monitor-screen {
+    padding: 14px;
+    border-width: 8px;
+  }
+
+  .window-bar {
+    font-size: 0.34rem;
+    line-height: 1.7;
+    padding: 10px;
+  }
+
+  .screen-header h1 {
+    font-size: 0.74rem;
+  }
+
+  .screen-note,
+  .status-bar,
+  .eyebrow {
+    font-size: 0.38rem;
+  }
+
+  .tool-btn,
+  .pill-btn {
+    font-size: 0.42rem;
+  }
+
+  .tool-btn {
+    min-width: 52px;
+    padding: 10px 7px;
+  }
+
+  .tree-viewport {
+    height: 420px;
+    padding: 12px;
+  }
+
+  .computer-base {
+    width: 100%;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .floppy-slot {
+    width: 45%;
+  }
+}
